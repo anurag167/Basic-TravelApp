@@ -7,21 +7,24 @@ define root view entity ZC_TRAVEL_RAP_M
 {
     key TravelId,
     
+    @ObjectModel.text.element: [ 'AgencyName' ]
     AgencyId,
     _Agency.Name as AgencyName,
     
+    @ObjectModel.text.element: [ 'CustomerName' ]
     CustomerId,
     _Customer.LastName as CustomerName,
     
     BeginDate,
-    EndDate,
+    EndDate, 
     BookingFee,
     TotalPrice,
     CurrencyCode,
     Description,
     
+    @ObjectModel.text.element: [ 'OverallStatus' ]
     OverallStatus,
-    _Status._Text.Text : localized ,
+    _Status._Text.Text as OverallStatusText : localized ,
     
     CreatedBy,
     CreatedAt,

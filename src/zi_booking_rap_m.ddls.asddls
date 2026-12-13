@@ -35,6 +35,10 @@ define view entity ZI_BOOKING_RAP_M
   booking_status as BookingStatus,
   @Semantics.systemDateTime.localInstanceLastChangedAt: true
   last_changed_at as LastChangedAt,
+  
+  cast( get_numeric_value( flight_price ) as abap.dec( 17, 2 ) )
+  as FlightPriceDisplay,
+  
   _Carrier,
   _Customer,
   _Connection,

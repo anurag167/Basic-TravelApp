@@ -1,0 +1,62 @@
+@Metadata.layer: #CORE
+@Search.searchable: true
+
+@UI.headerInfo: {
+  typeName: 'Booking Supplement',
+  typeNamePlural: 'Booking Supplements',
+  title: {
+    type: #STANDARD,
+    label: 'Booking Supplement',
+    value: 'BookingSupplementId'
+  }
+}
+
+annotate entity ZC_BOOKSUPPL_RAP_M with
+{
+  @UI.facet: [{
+    id: 'BookingSuppl',
+    purpose: #STANDARD,
+    position: 10,
+    label: 'Booking Supplement',
+    type: #IDENTIFICATION_REFERENCE
+  }]
+  @Search.defaultSearchElement: true
+  TravelId;
+
+  @Search.defaultSearchElement: true
+  BookingId;
+
+  @UI.lineItem: [{ position: 10, label: 'Booking Supplement ID' }]
+  @UI.identification: [{ position: 10, label: 'Booking Supplement ID' }]
+  BookingSupplementId;
+
+  @UI.lineItem: [{ position: 20, label: 'Supplement' }]
+  @UI.identification: [{ position: 20, label: 'Supplement' }]
+  @Consumption.valueHelpDefinition: [{
+    entity: {
+      name: 'ZI_RAP_SUPPLEMENT',
+      element: 'SupplementId'
+    },
+    additionalBinding: [
+      { element: 'Price', localElement: 'Price', usage: #RESULT },
+      { element: 'CurrencyCode', localElement: 'CurrencyCode', usage: #RESULT }
+    ]
+  }]
+  SupplementId;
+
+  @UI.lineItem: [{ position: 30, label: 'Price' }]
+  @UI.identification: [{ position: 30, label: 'Price' }]
+  Price;
+
+  @UI.identification: [{ position: 40, label: 'Currency' }]
+  @Consumption.valueHelpDefinition: [{
+    entity: {
+      name: 'ZI_RAP_CURRENCY',
+      element: 'Currency'
+    }
+  }]
+  CurrencyCode;
+
+  @UI.hidden: true
+  LastChangedAt;
+}

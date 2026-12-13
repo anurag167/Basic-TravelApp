@@ -1,6 +1,7 @@
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 @EndUserText.label: 'Booking Suplement Projection View'
 @Metadata.ignorePropagatedAnnotations: false
+@Metadata.allowExtensions: true
 define view entity ZC_BOOKSUPPL_RAP_M 
 as projection on ZI_BOOKSUPPL_RAP_M
 {

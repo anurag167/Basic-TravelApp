@@ -1,0 +1,99 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName: 'Booking',
+  typeNamePlural: 'Bookings',
+  title: {
+    type: #STANDARD,
+    value: 'BookingId'
+  }
+}
+annotate entity ZC_BOOKING_RAP_M with
+{
+  @UI.facet: [{
+    id: 'BookingDetails',
+    purpose: #STANDARD,
+    position: 10,
+    label: 'Booking Details',
+    type: #IDENTIFICATION_REFERENCE
+  },
+  {id: 'BookingSuppl',
+    purpose: #STANDARD,
+    position: 20,
+    label: 'Booking Suppliments',
+    type: #LINEITEM_REFERENCE,
+    targetElement: '_BookingSuppl'
+    }
+  ]
+
+  @UI.lineItem: [{ position: 10 }]
+  @UI.identification: [{ position: 10 , label: 'Booking Id'}]
+  BookingId;
+
+  @UI.lineItem: [{ position: 20 }]
+  @UI.identification: [{ position: 20 , label: 'Booking Date'}]
+  BookingDate;
+
+  @UI.lineItem: [{ position: 30 }]
+  @UI.identification: [{ position: 30 , label: 'Customer Id'}]
+  @Consumption.valueHelpDefinition: [{
+    entity: { name: 'ZI_RAP_CUSTOMER', element: 'CustomerId' }
+  }]
+  CustomerId;
+
+  @UI.lineItem: [{ position: 40 }]
+  @UI.identification: [{ position: 40 , label: 'Carrier Id'}]
+  @Consumption.valueHelpDefinition: [{
+    entity: { name: 'ZI_RAP_CARRIER', element: 'AirlineId' }
+  }]
+  CarrierId;
+
+  @UI.lineItem: [{ position: 50 }]
+  @UI.identification: [{ position: 50 , label: 'Connection Id'}]
+  @Consumption.valueHelpDefinition: [{
+    entity: { name: 'ZI_RAP_CONNECTION', element: 'ConnectionId' },
+    additionalBinding: [{
+      localElement: 'CarrierId',
+      element: 'AirlineId',
+      usage: #FILTER
+    }]
+  }]
+  ConnectionId;
+
+  @UI.lineItem: [{ position: 60 }]
+  @UI.identification: [{ position: 60 , label: 'Flight Date'}]
+  @Consumption.valueHelpDefinition: [{
+    entity: { name: 'ZI_RAP_FLIGHT', element: 'FlightDate' },
+    additionalBinding: [
+      {
+        localElement: 'CarrierId',
+        element: 'AirlineId',
+        usage: #FILTER
+      },
+      {
+        localElement: 'ConnectionId',
+        element: 'ConnectionId',
+        usage: #FILTER
+      }
+    ]
+  }]
+  FlightDate;
+
+  @UI.lineItem: [{ position: 70 }]
+  @UI.identification: [{ position: 70 , label: 'Flight Price'}]
+  FlightPrice;
+
+  @Consumption.valueHelpDefinition: [{
+    entity: { name: 'ZI_RAP_CURRENCY', element: 'Currency' }
+  }]
+  CurrencyCode;
+
+  @UI.lineItem: [{ position: 80 }]
+  @UI.identification: [{ position: 80 , label: 'Booking status'}]
+  @Consumption.valueHelpDefinition: [{
+    entity: { name: 'ZI_RAP_BOOKING_STAT_VH', element: 'BookingStatus' }
+  }]
+  BookingStatus;
+
+  @UI.hidden: true
+  LastChangedAt;
+}

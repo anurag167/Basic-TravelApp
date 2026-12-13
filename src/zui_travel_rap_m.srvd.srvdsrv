@@ -1,0 +1,6 @@
+@EndUserText.label: 'Service Definition'
+define service ZUI_TRAVEL_RAP_M {
+  expose ZC_TRAVEL_RAP_M;
+  expose ZC_BOOKING_RAP_M;
+  expose ZC_BOOKSUPPL_RAP_M;
+}

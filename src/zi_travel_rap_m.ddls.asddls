@@ -1,6 +1,6 @@
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 @EndUserText.label: 'Travel persistence'
-@Metadata.ignorePropagatedAnnotations: true
+@Metadata.ignorePropagatedAnnotations: false
 define root view entity ZI_TRAVEL_RAP_M
   as select from ztravel_rap_m
   composition [0..*] of ZI_BOOKING_RAP_M as _Booking
