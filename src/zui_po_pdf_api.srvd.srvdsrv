@@ -1,0 +1,4 @@
+@EndUserText.label: 'Purchase Order PDF API'
+define service ZUI_PO_PDF_API {
+  expose ZCE_PO_PDF as POForms;
+}

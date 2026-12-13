@@ -1,0 +1,6 @@
+@EndUserText.label: 'Practice PO form data'
+@ObjectModel.leadingEntity.name: 'ZI_PO_DEMO_HDR'
+define service ZUI_PO_DEMO_FORM {
+  expose ZI_PO_DEMO_HDR as Header;
+  expose ZI_PO_DEMO_ITM as Item;
+}

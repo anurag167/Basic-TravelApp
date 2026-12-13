@@ -1,0 +1,4 @@
+@EndUserText.label: 'Purchase Order Forms List'
+define service ZUI_PO_FORM_LIST {
+  expose ZC_PO_FORM_LIST as PurchaseOrders;
+}
