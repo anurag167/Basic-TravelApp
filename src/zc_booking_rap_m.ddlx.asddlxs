@@ -1,4 +1,5 @@
 @Metadata.layer: #CORE
+@Search.searchable: true
 @UI.headerInfo: {
   typeName: 'Booking',
   typeNamePlural: 'Bookings',
@@ -25,8 +26,12 @@ annotate entity ZC_BOOKING_RAP_M with
     }
   ]
 
+  @Search.defaultSearchElement: true
+  TravelId;
+
   @UI.lineItem: [{ position: 10 }]
   @UI.identification: [{ position: 10 , label: 'Booking Id'}]
+  @Search.defaultSearchElement: true
   BookingId;
 
   @UI.lineItem: [{ position: 20 }]
@@ -89,6 +94,7 @@ annotate entity ZC_BOOKING_RAP_M with
 
   @UI.lineItem: [{ position: 80 }]
   @UI.identification: [{ position: 80 , label: 'Booking status'}]
+  @UI.textArrangement: #TEXT_ONLY
   @Consumption.valueHelpDefinition: [{
     entity: { name: 'ZI_RAP_BOOKING_STAT_VH', element: 'BookingStatus' }
   }]
