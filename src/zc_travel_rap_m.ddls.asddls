@@ -30,7 +30,7 @@ define root view entity ZC_TRAVEL_RAP_M
     CreatedAt,
     LastChangedBy,
     LastChangedAt,
-    TotalLastChangedAt,
+//    TotalLastChangedAt,
     /* Associations */
     _Agency,
     _Booking : redirected to composition child ZC_BOOKING_RAP_M,

@@ -1,16 +1,20 @@
 CLASS zcl_rap_travel_seed DEFINITION
   PUBLIC FINAL CREATE PUBLIC.
-
   PUBLIC SECTION.
     INTERFACES if_oo_adt_classrun.
 ENDCLASS.
 
 CLASS zcl_rap_travel_seed IMPLEMENTATION.
+
   METHOD if_oo_adt_classrun~main.
+
+    " Run only in a practice client. Each run replaces all three transaction tables.
     TYPES: BEGIN OF ty_summary,
              table_name TYPE c LENGTH 30,
+             deleted    TYPE i,
              inserted   TYPE i,
            END OF ty_summary.
+
     DATA summary TYPE STANDARD TABLE OF ty_summary WITH EMPTY KEY.
     DATA now TYPE timestampl.
     DATA(technical_user) = cl_abap_context_info=>get_user_technical_name( ).
@@ -18,27 +22,27 @@ CLASS zcl_rap_travel_seed IMPLEMENTATION.
 
     DATA agency_rows TYPE STANDARD TABLE OF zrap_agency WITH EMPTY KEY.
     agency_rows = VALUE #(
-      ( agency_id = '000001' name = 'Demo Delhi Travel'
+      ( agency_id = '400001' name = 'Demo Delhi Travel'
         city = 'New Delhi' )
-      ( agency_id = '000002' name = 'Demo Mumbai Trips'
+      ( agency_id = '400002' name = 'Demo Mumbai Trips'
         city = 'Mumbai' )
-      ( agency_id = '000003' name = 'Demo Bengaluru Tours'
+      ( agency_id = '400003' name = 'Demo Bengaluru Tours'
         city = 'Bengaluru' )
     ).
 
     DATA customer_rows TYPE STANDARD TABLE OF zrap_customer WITH EMPTY KEY.
     customer_rows = VALUE #(
-      ( customer_id = '000001' first_name = 'Aarav'
+      ( customer_id = '500001' first_name = 'Aarav'
         last_name = 'Demo' city = 'New Delhi' )
-      ( customer_id = '000002' first_name = 'Diya'
+      ( customer_id = '500002' first_name = 'Diya'
         last_name = 'Example' city = 'Mumbai' )
-      ( customer_id = '000003' first_name = 'Kabir'
+      ( customer_id = '500003' first_name = 'Kabir'
         last_name = 'Sample' city = 'Bengaluru' )
-      ( customer_id = '000004' first_name = 'Anaya'
+      ( customer_id = '500004' first_name = 'Anaya'
         last_name = 'Test' city = 'Hyderabad' )
-      ( customer_id = '000005' first_name = 'Arjun'
+      ( customer_id = '500005' first_name = 'Arjun'
         last_name = 'Practice' city = 'Pune' )
-      ( customer_id = '000006' first_name = 'Meera'
+      ( customer_id = '500006' first_name = 'Meera'
         last_name = 'Fixture' city = 'Kochi' )
     ).
 
@@ -175,88 +179,87 @@ CLASS zcl_rap_travel_seed IMPLEMENTATION.
 
     DATA travel_rows TYPE STANDARD TABLE OF ztravel_rap_m WITH EMPTY KEY.
     travel_rows = VALUE #(
-      ( travel_id = '00000001' agency_id = '000001'
-        customer_id = '000001' begin_date = '20271210'
+      ( travel_id = '10000001' agency_id = '400001'
+        customer_id = '500001' begin_date = '20271210'
         end_date = '20271215' booking_fee = '250.00'
         total_price = '9450.00' currency_code = 'INR'
         description = 'Delhi and Mumbai itinerary' overall_status = 'O'
         created_by = technical_user created_at = now
-        last_changed_by = technical_user last_changed_at = now
-        total_last_changed_at = now )
-      ( travel_id = '00000002' agency_id = '000002'
-        customer_id = '000002' begin_date = '20271210'
+        last_changed_by = technical_user last_changed_at = now )
+      ( travel_id = '10000002' agency_id = '400002'
+        customer_id = '500002' begin_date = '20271210'
         end_date = '20271217' booking_fee = '300.00'
         total_price = '7400.00' currency_code = 'INR'
         description = 'South India itinerary' overall_status = 'A'
         created_by = technical_user created_at = now
         last_changed_by = technical_user last_changed_at = now
-        total_last_changed_at = now )
-      ( travel_id = '00000003' agency_id = '000003'
-        customer_id = '000003' begin_date = '20271220'
+        )
+      ( travel_id = '10000003' agency_id = '400003'
+        customer_id = '500003' begin_date = '20271220'
         end_date = '20271225' booking_fee = '15.00'
         total_price = '289.00' currency_code = 'EUR'
         description = 'Germany itinerary' overall_status = 'A'
         created_by = technical_user created_at = now
         last_changed_by = technical_user last_changed_at = now
-        total_last_changed_at = now )
-      ( travel_id = '00000004' agency_id = '000001'
-        customer_id = '000004' begin_date = '20271211'
+         )
+      ( travel_id = '10000004' agency_id = '400001'
+        customer_id = '500004' begin_date = '20271211'
         end_date = '20271213' booking_fee = '0.00'
         total_price = '4700.00' currency_code = 'INR'
         description = 'Cancelled demo itinerary' overall_status = 'X'
         created_by = technical_user created_at = now
         last_changed_by = technical_user last_changed_at = now
-        total_last_changed_at = now )
-      ( travel_id = '00000005' agency_id = '000002'
-        customer_id = '000005' begin_date = '20271221'
+        )
+      ( travel_id = '10000005' agency_id = '400002'
+        customer_id = '500005' begin_date = '20271221'
         end_date = '20271224' booking_fee = '0.00'
         total_price = '0.00' currency_code = 'INR'
         description = 'Header without bookings' overall_status = 'O'
         created_by = technical_user created_at = now
         last_changed_by = technical_user last_changed_at = now
-        total_last_changed_at = now )
+        )
     ).
 
     DATA booking_rows TYPE STANDARD TABLE OF zbooking_rap_m WITH EMPTY KEY.
     booking_rows = VALUE #(
-      ( travel_id = '00000001' booking_id = '0001'
-        booking_date = '20271101' customer_id = '000001'
+      ( travel_id = '10000001' booking_id = '2001'
+        booking_date = '20271101' customer_id = '500001'
         carrier_id = 'D1' connection_id = '0001'
         flight_date = '20271210' flight_price = '4500.00'
         currency_code = 'INR' booking_status = 'B'
         last_changed_at = now )
-      ( travel_id = '00000001' booking_id = '0002'
-        booking_date = '20271101' customer_id = '000006'
+      ( travel_id = '10000001' booking_id = '2002'
+        booking_date = '20271101' customer_id = '500006'
         carrier_id = 'D1' connection_id = '0002'
         flight_date = '20271212' flight_price = '3600.00'
         currency_code = 'INR' booking_status = 'N'
         last_changed_at = now )
-      ( travel_id = '00000002' booking_id = '0001'
-        booking_date = '20271101' customer_id = '000002'
+      ( travel_id = '10000002' booking_id = '2003'
+        booking_date = '20271101' customer_id = '500002'
         carrier_id = 'D2' connection_id = '0001'
         flight_date = '20271210' flight_price = '3200.00'
         currency_code = 'INR' booking_status = 'B'
         last_changed_at = now )
-      ( travel_id = '00000002' booking_id = '0002'
-        booking_date = '20271101' customer_id = '000002'
+      ( travel_id = '10000002' booking_id = '2004'
+        booking_date = '20271101' customer_id = '500002'
         carrier_id = 'D2' connection_id = '0002'
         flight_date = '20271213' flight_price = '2800.00'
         currency_code = 'INR' booking_status = 'B'
         last_changed_at = now )
-      ( travel_id = '00000003' booking_id = '0001'
-        booking_date = '20271101' customer_id = '000003'
+      ( travel_id = '10000003' booking_id = '2005'
+        booking_date = '20271101' customer_id = '500003'
         carrier_id = 'D3' connection_id = '0001'
         flight_date = '20271220' flight_price = '105.00'
         currency_code = 'EUR' booking_status = 'B'
         last_changed_at = now )
-      ( travel_id = '00000003' booking_id = '0002'
-        booking_date = '20271101' customer_id = '000003'
+      ( travel_id = '10000003' booking_id = '2006'
+        booking_date = '20271101' customer_id = '500003'
         carrier_id = 'D3' connection_id = '0001'
         flight_date = '20271222' flight_price = '120.00'
         currency_code = 'EUR' booking_status = 'N'
         last_changed_at = now )
-      ( travel_id = '00000004' booking_id = '0001'
-        booking_date = '20271101' customer_id = '000004'
+      ( travel_id = '10000004' booking_id = '2007'
+        booking_date = '20271101' customer_id = '500004'
         carrier_id = 'D1' connection_id = '0001'
         flight_date = '20271211' flight_price = '4700.00'
         currency_code = 'INR' booking_status = 'X'
@@ -265,40 +268,40 @@ CLASS zcl_rap_travel_seed IMPLEMENTATION.
 
     DATA booksupp_rows TYPE STANDARD TABLE OF zbooksupp_rap_m WITH EMPTY KEY.
     booksupp_rows = VALUE #(
-      ( travel_id = '00000001' booking_id = '0001'
-        booking_supplement_id = '0001' supplement_id = '0001'
+      ( travel_id = '10000001' booking_id = '2001'
+        booking_supplement_id = '3001' supplement_id = '0001'
         price = '500.00' currency_code = 'INR'
         last_changed_at = now )
-      ( travel_id = '00000001' booking_id = '0001'
-        booking_supplement_id = '0002' supplement_id = '0002'
+      ( travel_id = '10000001' booking_id = '2001'
+        booking_supplement_id = '3002' supplement_id = '0002'
         price = '250.00' currency_code = 'INR'
         last_changed_at = now )
-      ( travel_id = '00000001' booking_id = '0002'
-        booking_supplement_id = '0001' supplement_id = '0003'
+      ( travel_id = '10000001' booking_id = '2002'
+        booking_supplement_id = '3003' supplement_id = '0003'
         price = '350.00' currency_code = 'INR'
         last_changed_at = now )
-      ( travel_id = '00000002' booking_id = '0001'
-        booking_supplement_id = '0001' supplement_id = '0002'
+      ( travel_id = '10000002' booking_id = '2003'
+        booking_supplement_id = '3004' supplement_id = '0002'
         price = '250.00' currency_code = 'INR'
         last_changed_at = now )
-      ( travel_id = '00000002' booking_id = '0001'
-        booking_supplement_id = '0002' supplement_id = '0003'
+      ( travel_id = '10000002' booking_id = '2003'
+        booking_supplement_id = '3005' supplement_id = '0003'
         price = '350.00' currency_code = 'INR'
         last_changed_at = now )
-      ( travel_id = '00000002' booking_id = '0002'
-        booking_supplement_id = '0001' supplement_id = '0001'
+      ( travel_id = '10000002' booking_id = '2004'
+        booking_supplement_id = '3006' supplement_id = '0001'
         price = '500.00' currency_code = 'INR'
         last_changed_at = now )
-      ( travel_id = '00000003' booking_id = '0001'
-        booking_supplement_id = '0001' supplement_id = '0004'
+      ( travel_id = '10000003' booking_id = '2005'
+        booking_supplement_id = '3007' supplement_id = '0004'
         price = '25.00' currency_code = 'EUR'
         last_changed_at = now )
-      ( travel_id = '00000003' booking_id = '0001'
-        booking_supplement_id = '0002' supplement_id = '0005'
+      ( travel_id = '10000003' booking_id = '2005'
+        booking_supplement_id = '3008' supplement_id = '0005'
         price = '12.00' currency_code = 'EUR'
         last_changed_at = now )
-      ( travel_id = '00000003' booking_id = '0002'
-        booking_supplement_id = '0001' supplement_id = '0005'
+      ( travel_id = '10000003' booking_id = '2006'
+        booking_supplement_id = '3009' supplement_id = '0005'
         price = '12.00' currency_code = 'EUR'
         last_changed_at = now )
     ).
@@ -333,25 +336,41 @@ CLASS zcl_rap_travel_seed IMPLEMENTATION.
 
         INSERT zrap_statustext FROM TABLE @statustext_rows ACCEPTING DUPLICATE KEYS.
         INSERT VALUE #( table_name = 'ZRAP_STATUSTEXT' inserted = sy-dbcnt ) INTO TABLE summary.
+        " Delete transactional rows in child-to-parent order in the current client.
+        DELETE FROM zbooksupp_rap_m.
+        DATA(deleted_supplements) = sy-dbcnt.
 
-        INSERT ztravel_rap_m FROM TABLE @travel_rows ACCEPTING DUPLICATE KEYS.
-        INSERT VALUE #( table_name = 'ZTRAVEL_RAP_M' inserted = sy-dbcnt ) INTO TABLE summary.
+        DELETE FROM zbooking_rap_m.
+        DATA(deleted_bookings) = sy-dbcnt.
 
-        INSERT zbooking_rap_m FROM TABLE @booking_rows ACCEPTING DUPLICATE KEYS.
-        INSERT VALUE #( table_name = 'ZBOOKING_RAP_M' inserted = sy-dbcnt ) INTO TABLE summary.
+        DELETE FROM ztravel_rap_m.
+        DATA(deleted_travels) = sy-dbcnt.
 
-        INSERT zbooksupp_rap_m FROM TABLE @booksupp_rows ACCEPTING DUPLICATE KEYS.
-        INSERT VALUE #( table_name = 'ZBOOKSUPP_RAP_M' inserted = sy-dbcnt ) INTO TABLE summary.
+        " Reload in parent-to-child order. A duplicate raises an SQL exception.
+        INSERT ztravel_rap_m FROM TABLE @travel_rows.
+        INSERT VALUE #( table_name = 'ZTRAVEL_RAP_M'
+                        deleted    = deleted_travels
+                        inserted   = sy-dbcnt ) INTO TABLE summary.
+
+        INSERT zbooking_rap_m FROM TABLE @booking_rows.
+        INSERT VALUE #( table_name = 'ZBOOKING_RAP_M'
+                        deleted    = deleted_bookings
+                        inserted   = sy-dbcnt ) INTO TABLE summary.
+
+        INSERT zbooksupp_rap_m FROM TABLE @booksupp_rows.
+        INSERT VALUE #( table_name = 'ZBOOKSUPP_RAP_M'
+                        deleted    = deleted_supplements
+                        inserted   = sy-dbcnt ) INTO TABLE summary.
 
         COMMIT WORK.
       CATCH cx_sy_open_sql_db INTO DATA(sql_error).
         ROLLBACK WORK.
-        out->write( |Seed failed and was rolled back: { sql_error->get_text( ) }| ).
+        out->write( |Reset failed and was rolled back: { sql_error->get_text( ) }| ).
         RETURN.
     ENDTRY.
 
-    out->write( 'Travel practice data loaded in the current client.' ).
-    out->write( 'Inserted rows by table. Existing primary keys were kept.' ).
+    out->write( 'Travel practice data reset and reloaded in the current client.' ).
+    out->write( 'Deleted and inserted rows by table. Existing lookup rows were kept.' ).
     out->write( summary ).
   ENDMETHOD.
 ENDCLASS.

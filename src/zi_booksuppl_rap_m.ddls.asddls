@@ -22,11 +22,15 @@ define view entity ZI_BOOKSUPPL_RAP_M
   key booking_id as BookingId,
   key booking_supplement_id as BookingSupplementId,
   supplement_id as SupplementId,
+  
   @Semantics.amount.currencyCode: 'CurrencyCode'
   price as Price,
+  
   currency_code as CurrencyCode,
+  
   @Semantics.systemDateTime.localInstanceLastChangedAt: true
   last_changed_at as LastChangedAt,
+  
   _Supplement,
   _SupplementText,
   _Booking,
