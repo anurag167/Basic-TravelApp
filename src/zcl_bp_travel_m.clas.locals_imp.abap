@@ -17,12 +17,12 @@ CLASS lhc_ZI_TRAVEL_RAP_M DEFINITION INHERITING FROM cl_abap_behavior_handler.
     METHODS earlynumbering_create
       FOR NUMBERING
       IMPORTING entities
-      FOR CREATE zi_travel_rap_m.
+                  FOR CREATE zi_travel_rap_m.
 
     METHODS earlynumbering_cba_booking
-       FOR NUMBERING
-       IMPORTING entities
-       FOR CREATE zi_travel_rap_m\_booking.
+      FOR NUMBERING
+      IMPORTING entities
+                  FOR CREATE zi_travel_rap_m\_booking.
 
 ENDCLASS.
 
@@ -90,7 +90,49 @@ CLASS lhc_ZI_TRAVEL_RAP_M IMPLEMENTATION.
 
   ENDMETHOD.
 
-  METHOD earlynumbering_cba_Booking.
+  METHOD earlynumbering_cba_booking.
+
+    DATA lv_max_booking TYPE n LENGTH 4.
+
+    READ ENTITIES OF zi_travel_rap_m IN LOCAL MODE
+      ENTITY zi_travel_rap_m BY \_Booking
+      FROM CORRESPONDING #( entities )
+      LINK DATA(lt_link_data).
+
+    LOOP AT entities ASSIGNING FIELD-SYMBOL(<ls_group_entity>)
+         GROUP BY <ls_group_entity>-TravelId.
+
+      CLEAR lv_max_booking.
+
+      LOOP AT lt_link_data INTO DATA(ls_link)
+           WHERE source-TravelId = <ls_group_entity>-TravelId.
+
+        IF ls_link-target-BookingId > lv_max_booking.
+          lv_max_booking = ls_link-target-BookingId.
+        ENDIF.
+
+      ENDLOOP.
+
+      LOOP AT GROUP <ls_group_entity> ASSIGNING FIELD-SYMBOL(<ls_entities>).
+
+        LOOP AT <ls_entities>-%target ASSIGNING FIELD-SYMBOL(<ls_booking>).
+
+          IF <ls_booking>-BookingId IS INITIAL.
+            lv_max_booking += 1.
+
+            APPEND CORRESPONDING #( <ls_booking> )
+              TO mapped-zi_booking_rap_m
+              ASSIGNING FIELD-SYMBOL(<ls_new_map_book>).
+
+            <ls_new_map_book>-BookingId = lv_max_booking.
+          ENDIF.
+
+        ENDLOOP.
+
+      ENDLOOP.
+
+    ENDLOOP.
+
   ENDMETHOD.
 
 ENDCLASS.
